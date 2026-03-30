@@ -1,0 +1,23 @@
+name: react
+description: React 开发权限
+capabilities:
+  - name: react-build
+    description: React 构建操作
+    actions:
+      - "npm run dev:*"
+      - "npm run build:*"
+      - "npm run preview:*"
+      - "vite:*"
+  - name: react-test
+    description: React 测试操作
+    actions:
+      - "npm test:*"
+      - "vitest:*"
+      - "jest:*"
+  - name: react-lint
+    description: React 代码检查
+    actions:
+      - "npm run lint:*"
+      - "eslint:*"
+      - "prettier:*"
+trust_tier: balanced

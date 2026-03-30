@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__web-search-prime__web_search_prime",
+      "Bash(npm install)",
+      "Bash(npm run build)",
+      "Bash(npm install -D @types/inquirer)",
+      "Bash(node /Users/petrel/project/init-claude/dist/cli.js --help)",
+      "Bash(npx tsx src/cli.ts init)",
+      "Bash(node dist/cli.js init --help)",
+      "Bash(npm test)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "obsidian"
+  ]
+}

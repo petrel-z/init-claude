@@ -1,0 +1,15 @@
+name: ts
+description: TypeScript 编译权限
+capabilities:
+  - name: ts-compile
+    description: TypeScript 编译操作
+    actions:
+      - "tsc:*"
+      - "tsc --noEmit"
+      - "tsc --watch"
+  - name: ts-config
+    description: 配置文件操作
+    actions:
+      - "npx tsc --init"
+      - "npx tsc --showConfig"
+trust_tier: balanced

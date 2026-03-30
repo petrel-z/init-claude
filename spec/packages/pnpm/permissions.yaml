@@ -1,0 +1,24 @@
+name: pnpm
+description: PNPM 包管理器权限
+capabilities:
+  - name: pnpm-install
+    description: 安装依赖
+    actions:
+      - "pnpm install"
+      - "pnpm add:*"
+      - "pnpm remove:*"
+      - "pnpm update:*"
+  - name: pnpm-run
+    description: 运行脚本
+    actions:
+      - "pnpm run:*"
+      - "pnpm dev"
+      - "pnpm build"
+      - "pnpm test"
+      - "pnpm lint"
+  - name: pnpm-exec
+    description: 执行工具
+    actions:
+      - "pnpm exec:*"
+      - "pnpm dlx:*"
+trust_tier: balanced

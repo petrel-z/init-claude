@@ -1,0 +1,1 @@
+{"version":3,"file":"PermissionMerger.d.ts","sourceRoot":"","sources":["../../src/core/PermissionMerger.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,iBAAiB,EAAE,iBAAiB,EAAE,MAAM,oBAAoB,CAAC;AAS/E,qBAAa,gBAAgB;IAC3B;;OAEG;IACH,KAAK,CAAC,QAAQ,EAAE,iBAAiB,EAAE,GAAG,iBAAiB;IA4CvD;;OAEG;IACH,UAAU,CAAC,OAAO,EAAE,MAAM,GAAG,OAAO;CAGrC"}
