@@ -7,13 +7,35 @@
 - **项目结构自动检测** - 自动识别项目中的技术栈（Node.js, TypeScript, Git, PNPM, React 等）
 - **交互式技术栈选择** - 通过 inquirer 提供友好的用户交互
 - **权限配置预览与确认** - 在写入配置前显示将要进行的更改
-- **自动生成配置** - 一键生成 `.claude/permissions.json` 和 `.claude/rules/*.md`
+- **自动生成配置** - 一键生成 `.claude/settings.local.json` 和 `.claude/rules/*.md`
 - **备份机制** - 覆盖现有配置前自动创建备份
 
 ## 安装
 
+### 方式一：npx 直接运行（推荐）
+
+```bash
+npx init-claude init
+```
+
+### 方式二：全局安装
+
 ```bash
 npm install -g init-claude
+```
+
+### 方式三：本地开发模式
+
+```bash
+# 克隆项目
+git clone <repo>
+cd init-claude
+
+# 安装依赖
+npm install
+
+# 运行
+npx tsx src/cli.ts init
 ```
 
 ## 快速开始
@@ -23,7 +45,13 @@ npm install -g init-claude
 在项目根目录运行：
 
 ```bash
-init-claude init
+npx init-claude init
+```
+
+或开发模式运行：
+
+```bash
+npx tsx src/cli.ts init
 ```
 
 命令执行流程：
@@ -36,7 +64,7 @@ init-claude init
 ### 检查配置状态
 
 ```bash
-init-claude doctor
+npx init-claude doctor
 ```
 
 输出示例：
@@ -52,7 +80,7 @@ Claude Code Configuration Status
 ### 清理配置
 
 ```bash
-init-claude clean
+npx init-claude clean
 ```
 
 删除所有由 init-claude 生成的配置文件。
