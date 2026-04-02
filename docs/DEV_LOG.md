@@ -436,6 +436,90 @@
    Duration  539ms
 ```
 
+### 2026-04-02: 权限底库和 Rules 库丰富
+
+**新增技术栈**:
+- [x] Vue.js - 前端框架权限和规则
+- [x] Next.js - 全栈框架权限和规则
+- [x] Tailwind CSS - CSS 框架权限和规则
+- [x] Docker - 容器化部署权限和规则
+
+**更新的 Rules 文件**:
+- [x] Node.js - 添加代码风格、项目结构、错误处理、异步编程、性能优化、安全规范、日志规范
+- [x] TypeScript - 添加类型系统、编译配置、代码规范、最佳实践、常见陷阱
+- [x] React - 添加组件规范、Hooks 规范、状态管理、样式规范、性能优化、类型定义
+- [x] Git - 添加提交规范、分支管理、Code Review、常用命令、Git Hooks
+- [x] PNPM - 添加依赖安装、脚本运行、Workspace、依赖管理最佳实践、CI/CD 配置
+- [x] Global - 添加文件操作安全、项目结构规范、代码质量、安全规范、测试规范、文档规范
+
+**增强的 Permissions 配置**:
+- [x] Node.js - 扩展为 5 个能力类别（包管理、Node 执行、文件读取、文件写入、系统操作）
+- [x] Git - 细分为只读操作、本地写入、远程操作（需确认）
+- [x] TypeScript - 扩展为编译、文件读取、文件写入操作
+
+**最新技术栈列表**:
+| 技术栈 | permissions.yaml | rules.md | 状态 |
+|--------|-----------------|----------|------|
+| global | - | common-rules.md | ✅ |
+| node | ✅ | ✅ | ✅ 已增强 |
+| git | ✅ | ✅ | ✅ 已增强 |
+| ts | ✅ | ✅ | ✅ 已增强 |
+| pnpm | ✅ | ✅ | ✅ 已增强 |
+| react | ✅ | ✅ | ✅ 已增强 |
+| vue | ✅ | ✅ | ✅ 新增 |
+| nextjs | ✅ | ✅ | ✅ 新增 |
+| tailwind | ✅ | ✅ | ✅ 新增 |
+| docker | ✅ | ✅ | ✅ 新增 |
+
+**最新测试结果**:
+```
+ Test Files  9 passed (9)
+      Tests  48 passed (48)
+   Duration  990ms
+```
+
+### 2026-04-02 (续): 底库更新后项目同步
+
+**更新 ProjectDetector.ts** - 添加新技术栈自动检测:
+- [x] Vue.js 检测 - 读取 `package.json` 中的 `vue` 依赖
+- [x] Next.js 检测 - 读取 `package.json` 中的 `next` 依赖
+- [x] React 检测优化 - 读取 `package.json` 中的 `react` 依赖 (排除 Next.js 项目)
+- [x] Tailwind CSS 检测 - 检测 `tailwind.config.js/ts/cjs` 文件
+
+**更新 README.md** - 支持的技术栈列表:
+- [x] 添加 Vue.js, Next.js, Tailwind CSS, Docker 到技术栈表格
+
+**更新 docs/DESIGN.md** - 设计文档同步:
+- [x] 更新附录 B 技术栈列表
+- [x] 添加检测条件说明
+
+**更新后的检测逻辑**:
+```typescript
+// ProjectDetector.ts 新增检测
+- package.json 中包含 vue 依赖 → 推荐 vue
+- package.json 中包含 next 依赖 → 推荐 nextjs
+- package.json 中包含 react 依赖 (非 Next.js) → 推荐 react
+- tailwind.config.js/ts/cjs 存在 → 推荐 tailwind
+```
+
+**自动支持的机制**:
+- `SpecLoader.listAvailableStacks()` - 自动扫描 `spec/packages` 目录，新增技术栈无需修改代码
+- `init` 命令的技术栈选择 - 使用 `listAvailableStacks()`，自动包含新技术栈
+
+**最新技术栈列表 (底库)**:
+| 技术栈 | permissions.yaml | rules.md | 项目自动检测 |
+|--------|-----------------|----------|-------------|
+| global | - | ✅ | - |
+| node | ✅ | ✅ | ✅ |
+| git | ✅ | ✅ | ✅ |
+| ts | ✅ | ✅ | ✅ |
+| pnpm | ✅ | ✅ | ✅ |
+| react | ✅ | ✅ | ✅ |
+| vue | ✅ | ✅ | ✅ |
+| nextjs | ✅ | ✅ | ✅ |
+| tailwind | ✅ | ✅ | ✅ |
+| docker | ✅ | ✅ | ✅ |
+
 
 ## 关键决策记录
 

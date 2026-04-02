@@ -1,15 +1,28 @@
 name: ts
-description: TypeScript 编译权限
+description: TypeScript 开发权限
 capabilities:
-  - name: ts-compile
+  - name: tsc
     description: TypeScript 编译操作
     actions:
+      - "npx tsc:*"
       - "tsc:*"
-      - "tsc --noEmit"
-      - "tsc --watch"
-  - name: ts-config
-    description: 配置文件操作
+      - "npx vue-tsc:*"
+      - "vue-tsc:*"
+  - name: file-read
+    description: 文件读取操作
     actions:
-      - "npx tsc --init"
-      - "npx tsc --showConfig"
+      - "cat:*"
+      - "ls:*"
+      - "find:*"
+      - "grep:*"
+      - "head:*"
+      - "tail:*"
+  - name: file-write
+    description: 文件写入操作
+    actions:
+      - "mkdir -p:*"
+      - "cp:*"
+      - "mv:*"
+      - "touch:*"
+      - "rm:*"
 trust_tier: balanced

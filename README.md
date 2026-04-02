@@ -94,6 +94,10 @@ npx init-claude clean
 | TypeScript | TypeScript 开发权限 | P0 |
 | PNPM | PNPM 包管理权限 | P1 |
 | React | React 开发规范 | P1 |
+| Vue.js | Vue.js 前端开发规范 | P1 |
+| Next.js | Next.js 全栈开发规范 | P1 |
+| Tailwind CSS | Tailwind CSS 样式规范 | P2 |
+| Docker | Docker 容器化部署规范 | P2 |
 
 ## 配置说明
 

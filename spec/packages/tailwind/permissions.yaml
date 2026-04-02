@@ -1,0 +1,20 @@
+name: tailwind
+description: Tailwind CSS 样式规范
+capabilities:
+  - name: file-ops
+    description: 文件操作
+    actions:
+      - "mkdir -p:*"
+      - "cp:*"
+      - "mv:*"
+      - "cat:*"
+      - "ls:*"
+      - "find:*"
+      - "grep:*"
+      - "rm:*"
+  - name: build
+    description: 构建命令
+    actions:
+      - "npm run build:*"
+      - "npx tailwindcss:*"
+trust_tier: balanced

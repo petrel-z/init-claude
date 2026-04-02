@@ -5,11 +5,14 @@ capabilities:
     description: 包管理操作
     actions:
       - "npm install:*"
+      - "npm ci:*"
       - "npm run build:*"
+      - "npm run test:*"
       - "npm test:*"
       - "npm run lint:*"
       - "npm run dev:*"
       - "npm run typecheck:*"
+      - "npm run format:*"
       - "npx:*"
   - name: node-exec
     description: Node 执行操作
@@ -17,14 +20,15 @@ capabilities:
       - "node:*"
       - "npx tsc:*"
       - "npx ts-node:*"
-  - name: file-ops
-    description: 文件操作
+      - "npx tsx:*"
+      - "npx vite:*"
+      - "npx vitest:*"
+      - "npx eslint:*"
+      - "npx prettier:*"
+  - name: file-read
+    description: 文件读取操作
     actions:
-      - "mkdir -p:*"
-      - "cp:*"
-      - "mv:*"
       - "cat:*"
-      - "echo:*"
       - "ls:*"
       - "find:*"
       - "grep:*"
@@ -32,6 +36,23 @@ capabilities:
       - "which:*"
       - "head:*"
       - "tail:*"
+      - "less:*"
+      - "more:*"
+  - name: file-write
+    description: 文件写入操作
+    actions:
+      - "mkdir -p:*"
+      - "mkdir:*"
+      - "cp:*"
+      - "mv:*"
       - "touch:*"
+      - "echo:*"
       - "rm:*"
+  - name: system
+    description: 系统操作
+    actions:
+      - "pwd:*"
+      - "date:*"
+      - "env:*"
+      - "printenv:*"
 trust_tier: balanced

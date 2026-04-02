@@ -1,0 +1,38 @@
+name: docker
+description: Docker 容器化部署权限
+capabilities:
+  - name: docker-read
+    description: Docker 只读操作
+    actions:
+      - "docker ps:*"
+      - "docker images:*"
+      - "docker volume ls:*"
+      - "docker network ls:*"
+      - "docker logs:*"
+      - "docker inspect:*"
+      - "docker stats:*"
+      - "docker top:*"
+  - name: docker-write
+    description: Docker 写入操作（需确认）
+    actions:
+      - "docker build:*"
+      - "docker run:*"
+      - "docker stop:*"
+      - "docker start:*"
+      - "docker restart:*"
+      - "docker rm:*"
+      - "docker rmi:*"
+      - "docker compose:*"
+      - "docker-compose:*"
+  - name: file-ops
+    description: 文件操作
+    actions:
+      - "cat:*"
+      - "ls:*"
+      - "find:*"
+      - "grep:*"
+      - "cp:*"
+      - "mv:*"
+      - "mkdir:*"
+      - "rm:*"
+trust_tier: balanced

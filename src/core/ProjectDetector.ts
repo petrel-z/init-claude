@@ -1,4 +1,4 @@
-import { existsSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 
 export class ProjectDetector {
@@ -9,8 +9,35 @@ export class ProjectDetector {
     const recommended: string[] = [];
 
     // 检查 package.json → node
-    if (existsSync(join(cwd, 'package.json'))) {
+    const packageJsonPath = join(cwd, 'package.json');
+    if (existsSync(packageJsonPath)) {
       recommended.push('node');
+
+      // 读取 package.json 内容用于进一步检测
+      try {
+        const packageJson = JSON.parse(readFileSync(packageJsonPath, 'utf-8'));
+        const deps = {
+          ...packageJson.dependencies,
+          ...packageJson.devDependencies,
+        };
+
+        // 检测 Vue.js
+        if (deps.vue || deps['vue-template-compiler']) {
+          recommended.push('vue');
+        }
+
+        // 检测 Next.js
+        if (deps.next) {
+          recommended.push('nextjs');
+        }
+
+        // 检测 React (但不是 Next.js)
+        if (deps.react && !deps.next) {
+          recommended.push('react');
+        }
+      } catch {
+        // 解析失败时忽略
+      }
     }
 
     // 检查 pnpm-lock.yaml → pnpm
@@ -41,6 +68,15 @@ export class ProjectDetector {
     // 检查 Dockerfile → docker
     if (existsSync(join(cwd, 'Dockerfile'))) {
       recommended.push('docker');
+    }
+
+    // 检查 Tailwind CSS 配置文件
+    if (
+      existsSync(join(cwd, 'tailwind.config.js')) ||
+      existsSync(join(cwd, 'tailwind.config.ts')) ||
+      existsSync(join(cwd, 'tailwind.config.cjs'))
+    ) {
+      recommended.push('tailwind');
     }
 
     return recommended;

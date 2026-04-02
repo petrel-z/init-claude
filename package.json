@@ -24,7 +24,9 @@
     "claude-code",
     "init",
     "permissions",
-    "cli"
+    "cli",
+    "init-claude",
+    "claude-init"
   ],
   "author": "",
   "license": "MIT",

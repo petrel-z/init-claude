@@ -1,0 +1,31 @@
+name: vue
+description: Vue.js 前端开发权限
+capabilities:
+  - name: package-manage
+    description: 包管理操作
+    actions:
+      - "npm install:*"
+      - "npm run dev:*"
+      - "npm run build:*"
+      - "npm run preview:*"
+      - "npm run lint:*"
+      - "npm run test:*"
+      - "npx:*"
+  - name: vue-exec
+    description: Vue 相关命令
+    actions:
+      - "vite:*"
+      - "vue-tsc:*"
+      - "npx vue-cli:*"
+  - name: file-ops
+    description: 文件操作
+    actions:
+      - "mkdir -p:*"
+      - "cp:*"
+      - "mv:*"
+      - "cat:*"
+      - "ls:*"
+      - "find:*"
+      - "grep:*"
+      - "rm:*"
+trust_tier: balanced

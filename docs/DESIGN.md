@@ -945,16 +945,17 @@ init-claude init
 
 ## 附录 B: 技术栈列表
 
-| 技术栈 | 优先级 | 状态 |
-|--------|--------|------|
-| Node.js | P0 | MVP |
-| Git | P0 | MVP |
-| TypeScript | P0 | MVP |
-| PNPM | P1 | Phase 2 |
-| React | P1 | Phase 2 |
-| Docker | P2 | Phase 2 |
-| Swift | P2 | Phase 2 |
-| Bun | P2 | Phase 2 |
+| 技术栈 | 优先级 | 状态 | 检测条件 |
+|--------|--------|------|----------|
+| Node.js | P0 | 已完成 | `package.json` 存在 |
+| Git | P0 | 已完成 | `.git/` 目录存在 |
+| TypeScript | P0 | 已完成 | `tsconfig.json` 存在 |
+| PNPM | P1 | 已完成 | `pnpm-lock.yaml` 存在 |
+| React | P1 | 已完成 | `package.json` 中包含 `react` 依赖 |
+| Vue.js | P1 | 已完成 | `package.json` 中包含 `vue` 依赖 |
+| Next.js | P1 | 已完成 | `package.json` 中包含 `next` 依赖 |
+| Tailwind CSS | P2 | 已完成 | `tailwind.config.js/ts/cjs` 存在 |
+| Docker | P2 | 已完成 | `Dockerfile` 存在 |
 
 ---
 

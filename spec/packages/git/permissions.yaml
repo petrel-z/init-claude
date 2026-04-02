@@ -1,28 +1,36 @@
 name: git
-description: Git 版本控制基础权限
+description: Git 版本控制权限
 capabilities:
   - name: git-read
-    description: 只读操作
+    description: Git 只读操作
     actions:
-      - "git status"
+      - "git status:*"
       - "git log:*"
       - "git diff:*"
-      - "git branch"
-      - "git remote -v"
-  - name: git-write
-    description: 本地写入操作
+      - "git branch:*"
+      - "git remote -v:*"
+      - "git show:*"
+      - "git blame:*"
+      - "git reflog:*"
+  - name: git-local-write
+    description: Git 本地写入操作
     actions:
       - "git add:*"
       - "git stash:*"
       - "git branch:*"
       - "git switch:*"
       - "git checkout:*"
+      - "git restore:*"
+      - "git clean:*"
   - name: git-remote
-    description: 远程操作（需二次确认）
+    description: Git 远程操作（需确认）
     actions:
       - "git commit:*"
       - "git push:*"
+      - "git pull:*"
+      - "git fetch:*"
       - "git merge:*"
       - "git rebase:*"
-      - "git pull:*"
+      - "git cherry-pick:*"
+      - "git tag:*"
 trust_tier: balanced

@@ -1,0 +1,30 @@
+name: nextjs
+description: Next.js 全栈开发权限
+capabilities:
+  - name: package-manage
+    description: 包管理操作
+    actions:
+      - "npm install:*"
+      - "npm run dev:*"
+      - "npm run build:*"
+      - "npm run start:*"
+      - "npm run lint:*"
+      - "npx next:*"
+      - "npx:*"
+  - name: nextjs-exec
+    description: Next.js 相关命令
+    actions:
+      - "next:*"
+      - "npx create-next-app:*"
+  - name: file-ops
+    description: 文件操作
+    actions:
+      - "mkdir -p:*"
+      - "cp:*"
+      - "mv:*"
+      - "cat:*"
+      - "ls:*"
+      - "find:*"
+      - "grep:*"
+      - "rm:*"
+trust_tier: balanced
