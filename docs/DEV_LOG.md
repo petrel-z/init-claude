@@ -520,6 +520,66 @@
 | tailwind | ✅ | ✅ | ✅ |
 | docker | ✅ | ✅ | ✅ |
 
+### 2026-04-02 (续): 丰富技术栈底库
+
+**新增技术栈**:
+- [x] **Svelte** - 编译时前端框架
+  - permissions.yaml: 包管理、Svelte 命令、文件操作
+  - rules.md: 组件规范、响应式、状态管理、动画、动作、插槽、TypeScript 支持
+
+- [x] **NestJS** - Node.js 后端框架
+  - permissions.yaml: 包管理、NestJS CLI、文件操作
+  - rules.md: 模块规范、控制器、DTO、服务层、实体、依赖注入、中间件、守卫、拦截器
+
+- [x] **Bun** - JavaScript 运行时
+  - permissions.yaml: 包管理、Bun 命令、文件操作
+  - rules.md: 安装配置、包管理、测试运行器、构建工具、Web 服务器、文件系统 API、SQLite
+
+- [x] **Vitest** - Vite 原生测试框架
+  - permissions.yaml: 包管理、Vitest 命令、文件操作
+  - rules.md: 配置、基础测试、断言、Mock、组件测试、覆盖率
+
+- [x] **Vite** - 前端构建工具
+  - permissions.yaml: 包管理、Vite 命令、文件操作
+  - rules.md: 配置、开发服务器、插件、构建优化、SSR、Web Workers
+
+- [x] **Prisma** - 类型安全 ORM
+  - permissions.yaml: 包管理、Prisma CLI、文件操作
+  - rules.md: Schema 定义、迁移、CRUD、查询、事务、类型生成
+
+- [x] **ESLint + Prettier** - 代码规范与格式化
+  - permissions.yaml: 包管理、Lint 命令、文件操作
+  - rules.md: 配置、规则、IDE 集成、Git 钩子、CI/CD
+
+**更新 ProjectDetector.ts** - 添加自动检测逻辑:
+- [x] Svelte: 检测 `svelte` 或 `@sveltejs/kit` 依赖
+- [x] NestJS: 检测 `@nestjs/core` 或 `@nestjs/common` 依赖
+- [x] Bun: 检测 `bun.lockb` 或 `bunfig.toml` 文件
+- [x] Vitest: 检测 `vitest` 依赖
+- [x] Vite: 检测 `vite` 依赖
+- [x] Prisma: 检测 `@prisma/client` 或 `prisma` 依赖
+- [x] ESLint + Prettier: 检测配置文件或依赖
+
+**更新 README.md** - 支持的技术栈列表:
+- 从 9 个技术栈扩展到 16 个
+
+**更新 docs/DESIGN.md** - 设计文档同步:
+- 更新附录 B 技术栈列表，添加所有新技术栈和检测条件
+
+**最新技术栈总览**:
+| 分类 | 技术栈 |
+|------|--------|
+| 前端框架 | React, Vue.js, Next.js, Svelte |
+| 后端框架 | Node.js, NestJS |
+| 构建工具 | Vite, Bun |
+| 样式方案 | Tailwind CSS |
+| 测试框架 | Vitest |
+| 数据库工具 | Prisma |
+| 代码规范 | ESLint + Prettier |
+| 版本控制 | Git |
+| 包管理器 | PNPM |
+| 容器化 | Docker |
+
 
 ## 关键决策记录
 

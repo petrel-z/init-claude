@@ -1,0 +1,38 @@
+name: nestjs
+description: NestJS 后端开发权限
+capabilities:
+  - name: package-manage
+    description: 包管理操作
+    actions:
+      - "npm install:*"
+      - "npm run start:*"
+      - "npm run start:dev:*"
+      - "npm run build:*"
+      - "npm run test:*"
+      - "npm run lint:*"
+      - "npx:*"
+  - name: nestjs-exec
+    description: NestJS CLI 命令执行
+    actions:
+      - "nest:*"
+      - "npx nest:*"
+      - "npx typeorm:*"
+      - "npx prisma:*"
+  - name: file-read
+    description: 文件读取操作
+    actions:
+      - "cat:*"
+      - "ls:*"
+      - "find:*"
+      - "grep:*"
+      - "head:*"
+      - "tail:*"
+  - name: file-write
+    description: 文件写入操作
+    actions:
+      - "mkdir -p:*"
+      - "cp:*"
+      - "mv:*"
+      - "touch:*"
+      - "rm:*"
+trust_tier: balanced

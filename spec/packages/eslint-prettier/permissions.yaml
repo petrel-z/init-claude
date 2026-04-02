@@ -1,0 +1,35 @@
+name: eslint-prettier
+description: ESLint + Prettier 代码规范工具权限
+capabilities:
+  - name: package-manage
+    description: 包管理操作
+    actions:
+      - "npm install:*"
+      - "npm run lint:*"
+      - "npm run format:*"
+      - "npx:*"
+  - name: lint-exec
+    description: Lint 命令执行
+    actions:
+      - "eslint:*"
+      - "npx eslint:*"
+      - "prettier:*"
+      - "npx prettier:*"
+  - name: file-read
+    description: 文件读取操作
+    actions:
+      - "cat:*"
+      - "ls:*"
+      - "find:*"
+      - "grep:*"
+      - "head:*"
+      - "tail:*"
+  - name: file-write
+    description: 文件写入操作
+    actions:
+      - "mkdir -p:*"
+      - "cp:*"
+      - "mv:*"
+      - "touch:*"
+      - "rm:*"
+trust_tier: balanced

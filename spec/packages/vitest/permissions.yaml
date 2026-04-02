@@ -1,0 +1,34 @@
+name: vitest
+description: Vitest 测试框架权限
+capabilities:
+  - name: package-manage
+    description: 包管理操作
+    actions:
+      - "npm install:*"
+      - "npm run test:*"
+      - "npm run test:ui:*"
+      - "npm run test:coverage:*"
+      - "npx:*"
+  - name: vitest-exec
+    description: Vitest 测试命令执行
+    actions:
+      - "vitest:*"
+      - "npx vitest:*"
+  - name: file-read
+    description: 文件读取操作
+    actions:
+      - "cat:*"
+      - "ls:*"
+      - "find:*"
+      - "grep:*"
+      - "head:*"
+      - "tail:*"
+  - name: file-write
+    description: 文件写入操作
+    actions:
+      - "mkdir -p:*"
+      - "cp:*"
+      - "mv:*"
+      - "touch:*"
+      - "rm:*"
+trust_tier: balanced

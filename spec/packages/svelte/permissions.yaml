@@ -1,0 +1,38 @@
+name: svelte
+description: Svelte 前端开发权限
+capabilities:
+  - name: package-manage
+    description: 包管理操作
+    actions:
+      - "npm install:*"
+      - "npm run dev:*"
+      - "npm run build:*"
+      - "npm run preview:*"
+      - "npm run lint:*"
+      - "npm run test:*"
+      - "npx:*"
+  - name: svelte-exec
+    description: Svelte 相关命令执行
+    actions:
+      - "vite:*"
+      - "svelte-check:*"
+      - "npx sv:*"
+      - "npx create-svelte:*"
+  - name: file-read
+    description: 文件读取操作
+    actions:
+      - "cat:*"
+      - "ls:*"
+      - "find:*"
+      - "grep:*"
+      - "head:*"
+      - "tail:*"
+  - name: file-write
+    description: 文件写入操作
+    actions:
+      - "mkdir -p:*"
+      - "cp:*"
+      - "mv:*"
+      - "touch:*"
+      - "rm:*"
+trust_tier: balanced

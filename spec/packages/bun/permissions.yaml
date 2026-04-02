@@ -1,0 +1,36 @@
+name: bun
+description: Bun JavaScript 运行时权限
+capabilities:
+  - name: package-manage
+    description: 包管理操作
+    actions:
+      - "bun install:*"
+      - "bun add:*"
+      - "bun remove:*"
+      - "bun run:*"
+      - "bun test:*"
+      - "bun build:*"
+      - "bunx:*"
+  - name: bun-exec
+    description: Bun 命令执行
+    actions:
+      - "bun:*"
+      - "bunx:*"
+  - name: file-read
+    description: 文件读取操作
+    actions:
+      - "cat:*"
+      - "ls:*"
+      - "find:*"
+      - "grep:*"
+      - "head:*"
+      - "tail:*"
+  - name: file-write
+    description: 文件写入操作
+    actions:
+      - "mkdir -p:*"
+      - "cp:*"
+      - "mv:*"
+      - "touch:*"
+      - "rm:*"
+trust_tier: balanced

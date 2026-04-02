@@ -96,8 +96,15 @@ npx init-claude clean
 | React | React 开发规范 | P1 |
 | Vue.js | Vue.js 前端开发规范 | P1 |
 | Next.js | Next.js 全栈开发规范 | P1 |
+| Svelte | Svelte 前端开发规范 | P2 |
+| NestJS | NestJS 后端开发规范 | P2 |
 | Tailwind CSS | Tailwind CSS 样式规范 | P2 |
 | Docker | Docker 容器化部署规范 | P2 |
+| Bun | Bun JavaScript 运行时 | P2 |
+| Vite | Vite 前端构建工具 | P2 |
+| Vitest | Vitest 测试框架 | P2 |
+| Prisma | Prisma ORM 数据库工具 | P2 |
+| ESLint + Prettier | 代码规范与格式化 | P2 |
 
 ## 配置说明
 

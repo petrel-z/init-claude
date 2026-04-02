@@ -10,14 +10,19 @@ export class ProjectDetector {
 
     // 检查 package.json → node
     const packageJsonPath = join(cwd, 'package.json');
+    let deps: Record<string, string> = {};
+    let devDeps: Record<string, string> = {};
+
     if (existsSync(packageJsonPath)) {
       recommended.push('node');
 
       // 读取 package.json 内容用于进一步检测
       try {
         const packageJson = JSON.parse(readFileSync(packageJsonPath, 'utf-8'));
-        const deps = {
+        deps = {
           ...packageJson.dependencies,
+        };
+        devDeps = {
           ...packageJson.devDependencies,
         };
 
@@ -77,6 +82,43 @@ export class ProjectDetector {
       existsSync(join(cwd, 'tailwind.config.cjs'))
     ) {
       recommended.push('tailwind');
+    }
+
+    // 检查 Svelte
+    if (deps.svelte || deps['@sveltejs/kit']) {
+      recommended.push('svelte');
+    }
+
+    // 检查 NestJS
+    if (deps['@nestjs/core'] || deps['@nestjs/common']) {
+      recommended.push('nestjs');
+    }
+
+    // 检查 Bun
+    if (existsSync(join(cwd, 'bun.lockb')) || existsSync(join(cwd, 'bunfig.toml'))) {
+      recommended.push('bun');
+    }
+
+    // 检查 Vitest
+    if (deps.vitest || devDeps.vitest) {
+      recommended.push('vitest');
+    }
+
+    // 检查 Vite
+    if (deps.vite || devDeps.vite) {
+      recommended.push('vite');
+    }
+
+    // 检查 Prisma
+    if (deps['@prisma/client'] || devDeps.prisma) {
+      recommended.push('prisma');
+    }
+
+    // 检查 ESLint + Prettier
+    const hasEslint = deps.eslint || devDeps.eslint || existsSync(join(cwd, '.eslintrc.json')) || existsSync(join(cwd, '.eslintrc.js'));
+    const hasPrettier = deps.prettier || devDeps.prettier || existsSync(join(cwd, '.prettierrc')) || existsSync(join(cwd, '.prettierrc.json'));
+    if (hasEslint || hasPrettier) {
+      recommended.push('eslint-prettier');
     }
 
     return recommended;

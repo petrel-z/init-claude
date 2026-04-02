@@ -1,0 +1,32 @@
+name: prisma
+description: Prisma ORM 数据库工具权限
+capabilities:
+  - name: package-manage
+    description: 包管理操作
+    actions:
+      - "npm install:*"
+      - "npm run db:*"
+      - "npx:*"
+  - name: prisma-exec
+    description: Prisma CLI 命令执行
+    actions:
+      - "npx prisma:*"
+      - "prisma:*"
+  - name: file-read
+    description: 文件读取操作
+    actions:
+      - "cat:*"
+      - "ls:*"
+      - "find:*"
+      - "grep:*"
+      - "head:*"
+      - "tail:*"
+  - name: file-write
+    description: 文件写入操作
+    actions:
+      - "mkdir -p:*"
+      - "cp:*"
+      - "mv:*"
+      - "touch:*"
+      - "rm:*"
+trust_tier: balanced

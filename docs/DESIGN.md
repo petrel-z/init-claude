@@ -954,8 +954,15 @@ init-claude init
 | React | P1 | 已完成 | `package.json` 中包含 `react` 依赖 |
 | Vue.js | P1 | 已完成 | `package.json` 中包含 `vue` 依赖 |
 | Next.js | P1 | 已完成 | `package.json` 中包含 `next` 依赖 |
+| Svelte | P2 | 已完成 | `package.json` 中包含 `svelte` 依赖 |
+| NestJS | P2 | 已完成 | `package.json` 中包含 `@nestjs/core` 或 `@nestjs/common` 依赖 |
 | Tailwind CSS | P2 | 已完成 | `tailwind.config.js/ts/cjs` 存在 |
 | Docker | P2 | 已完成 | `Dockerfile` 存在 |
+| Bun | P2 | 已完成 | `bun.lockb` 或 `bunfig.toml` 存在 |
+| Vite | P2 | 已完成 | `package.json` 中包含 `vite` 依赖 |
+| Vitest | P2 | 已完成 | `package.json` 中包含 `vitest` 依赖 |
+| Prisma | P2 | 已完成 | `package.json` 中包含 `@prisma/client` 或 `prisma` 依赖 |
+| ESLint + Prettier | P2 | 已完成 | `.eslintrc` 或 `.prettierrc` 配置文件存在 |
 
 ---
 
