@@ -12,6 +12,43 @@ import {
 } from '../core/index.js';
 import { logger } from '../utils/logger.js';
 
+/**
+ * 合并新旧 permissions，去重
+ */
+function mergePermissions(
+  oldPermissions: { allow?: string[]; ask?: string[] } | null,
+  newPermissions: { allow: string[]; ask: string[] }
+): { allow: string[]; ask: string[] } {
+  if (!oldPermissions) {
+    return newPermissions;
+  }
+
+  // 使用 Set 去重
+  const allowSet = new Set<string>([
+    ...(oldPermissions.allow || []),
+    ...newPermissions.allow,
+  ]);
+
+  const askSet = new Set<string>([
+    ...(oldPermissions.ask || []),
+    ...newPermissions.ask,
+  ]);
+
+  // 冲突处理：同时出现在 allow 和 ask 中的，优先放入 ask
+  for (const cmd of allowSet) {
+    if (askSet.has(cmd)) {
+      // 已经在 ask 中，从 allow 移除
+      allowSet.delete(cmd);
+    }
+  }
+
+  // 排序并返回
+  return {
+    allow: Array.from(allowSet).sort(),
+    ask: Array.from(askSet).sort(),
+  };
+}
+
 export const initCommand = new Command('init')
   .description('Initialize Claude Code permissions configuration')
   .action(async () => {
@@ -146,16 +183,57 @@ export const initCommand = new Command('init')
       logger.info(`Backup created: ${backupPath}`);
     }
 
-    // 9. 写入 settings.local.json
+    // 9. 写入 settings.local.json（智能合并 permissions）
+    let existingPermissions: { allow?: string[]; ask?: string[] } | null = null;
+    let existingSettings: Record<string, unknown> | null = null;
+
+    if (settingsExists) {
+      try {
+        const existingContent = await import('fs/promises').then(m =>
+          m.readFile(settingsPath, 'utf-8')
+        );
+        existingSettings = JSON.parse(existingContent);
+        logger.info('Merging with existing settings...');
+
+        // 提取旧的 permissions
+        if (existingSettings?.permissions) {
+          const perm = existingSettings.permissions as { allow?: unknown[]; ask?: unknown[] };
+          existingPermissions = {
+            allow: Array.isArray(perm.allow) ? perm.allow.filter((item): item is string => typeof item === 'string') : [],
+            ask: Array.isArray(perm.ask) ? perm.ask.filter((item): item is string => typeof item === 'string') : [],
+          };
+        }
+      } catch {
+        logger.warn('Failed to read existing settings, will create new');
+      }
+    }
+
+    // 合并 permissions：旧的 + 新的，去重
+    const mergedPermissions = mergePermissions(existingPermissions, {
+      allow: config.allow,
+      ask: config.ask,
+    });
+
+    // 构建最终配置：保留原有字段，只更新 permissions
+    const otherSettings: Record<string, unknown> = {};
+    if (settingsExists && existingSettings) {
+      // 复制除 permissions 外的所有字段
+      Object.entries(existingSettings).forEach(([key, value]) => {
+        if (key !== 'permissions') {
+          otherSettings[key] = value;
+        }
+      });
+    }
+
     const settingsContent = {
-      permissions: {
-        allow: config.allow,
-        ask: config.ask,
-      },
+      ...otherSettings,
+      permissions: mergedPermissions,
     };
 
     writeFileSync(settingsPath, JSON.stringify(settingsContent, null, 2));
-    logger.success('settings.local.json written');
+    logger.success(
+      `settings.local.json written (merged: ${mergedPermissions.allow.length} allow, ${mergedPermissions.ask.length} ask)`
+    );
 
     // 10. 生成并写入 Rules 文件
     logger.step('Generating rules...');

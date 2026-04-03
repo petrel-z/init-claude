@@ -1,0 +1,56 @@
+name: python
+description: Python 开发权限
+capabilities:
+  - name: package-manage
+    description: 包管理操作
+    actions:
+      - "pip install:*"
+      - "pip uninstall:*"
+      - "pip freeze:*"
+      - "pip list:*"
+      - "pip show:*"
+      - "pip check:*"
+      - "python -m pip:*"
+      - "python -m venv:*"
+      - "pipenv:*"
+      - "poetry install:*"
+      - "poetry add:*"
+      - "poetry remove:*"
+      - "poetry build:*"
+      - "poetry publish:*"
+  - name: python-exec
+    description: Python 命令执行
+    actions:
+      - "python:*"
+      - "python3:*"
+      - "py:*"
+      - "uvicorn:*"
+      - "gunicorn:*"
+      - "flask:*"
+      - "django-admin:*"
+      - "pytest:*"
+      - "python -m pytest:*"
+      - "black:*"
+      - "ruff:*"
+      - "mypy:*"
+      - "isort:*"
+      - "flake8:*"
+  - name: file-read
+    description: 文件读取操作
+    actions:
+      - "cat:*"
+      - "ls:*"
+      - "find:*"
+      - "grep:*"
+      - "head:*"
+      - "tail:*"
+      - "wc:*"
+  - name: file-write
+    description: 文件写入操作
+    actions:
+      - "mkdir -p:*"
+      - "cp:*"
+      - "mv:*"
+      - "touch:*"
+      - "rm:*"
+trust_tier: balanced

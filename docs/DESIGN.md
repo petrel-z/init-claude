@@ -963,6 +963,9 @@ init-claude init
 | Vitest | P2 | 已完成 | `package.json` 中包含 `vitest` 依赖 |
 | Prisma | P2 | 已完成 | `package.json` 中包含 `@prisma/client` 或 `prisma` 依赖 |
 | ESLint + Prettier | P2 | 已完成 | `.eslintrc` 或 `.prettierrc` 配置文件存在 |
+| Python | P2 | 已完成 | `requirements.txt` / `setup.py` / `pyproject.toml` / `Pipfile` 存在 |
+| Go | P2 | 已完成 | `go.mod` 或 `go.sum` 存在 |
+| Java | P2 | 已完成 | `pom.xml` 或 `build.gradle` 存在 |
 
 ---
 

@@ -105,6 +105,9 @@ npx init-claude clean
 | Vitest | Vitest 测试框架 | P2 |
 | Prisma | Prisma ORM 数据库工具 | P2 |
 | ESLint + Prettier | 代码规范与格式化 | P2 |
+| Python | Python 开发规范 | P2 |
+| Go | Go 语言开发规范 | P2 |
+| Java | Java 开发规范 | P2 |
 
 ## 配置说明
 

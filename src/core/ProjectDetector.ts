@@ -121,6 +121,27 @@ export class ProjectDetector {
       recommended.push('eslint-prettier');
     }
 
+    // 检查 Python
+    if (
+      existsSync(join(cwd, 'requirements.txt')) ||
+      existsSync(join(cwd, 'setup.py')) ||
+      existsSync(join(cwd, 'pyproject.toml')) ||
+      existsSync(join(cwd, 'Pipfile')) ||
+      existsSync(join(cwd, 'poetry.lock'))
+    ) {
+      recommended.push('python');
+    }
+
+    // 检查 Go
+    if (existsSync(join(cwd, 'go.mod')) || existsSync(join(cwd, 'go.sum'))) {
+      recommended.push('go');
+    }
+
+    // 检查 Java
+    if (existsSync(join(cwd, 'pom.xml')) || existsSync(join(cwd, 'build.gradle')) || existsSync(join(cwd, 'build.gradle.kts'))) {
+      recommended.push('java');
+    }
+
     return recommended;
   }
 }

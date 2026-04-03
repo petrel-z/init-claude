@@ -1,0 +1,45 @@
+name: java
+description: Java 语言开发权限
+capabilities:
+  - name: package-manage
+    description: 包管理操作
+    actions:
+      - "mvn:*"
+      - "mvn clean:*"
+      - "mvn install:*"
+      - "mvn package:*"
+      - "mvn test:*"
+      - "mvn compile:*"
+      - "gradle:*"
+      - "./gradlew:*"
+      - "gradle build:*"
+      - "gradle test:*"
+  - name: java-exec
+    description: Java 命令执行
+    actions:
+      - "java:*"
+      - "javac:*"
+      - "jar:*"
+      - "jshell:*"
+      - "jmap:*"
+      - "jstack:*"
+      - "jconsole:*"
+  - name: file-read
+    description: 文件读取操作
+    actions:
+      - "cat:*"
+      - "ls:*"
+      - "find:*"
+      - "grep:*"
+      - "head:*"
+      - "tail:*"
+      - "wc:*"
+  - name: file-write
+    description: 文件写入操作
+    actions:
+      - "mkdir -p:*"
+      - "cp:*"
+      - "mv:*"
+      - "touch:*"
+      - "rm:*"
+trust_tier: balanced

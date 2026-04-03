@@ -1,0 +1,44 @@
+name: go
+description: Go 语言开发权限
+capabilities:
+  - name: package-manage
+    description: 包管理操作
+    actions:
+      - "go mod:*"
+      - "go get:*"
+      - "go install:*"
+      - "go build:*"
+      - "go test:*"
+      - "go vet:*"
+      - "go fmt:*"
+      - "go generate:*"
+      - "go clean:*"
+      - "go list:*"
+      - "go doc:*"
+  - name: go-exec
+    description: Go 命令执行
+    actions:
+      - "go run:*"
+      - "go build:*"
+      - "go test:*"
+      - "air:*"
+      - "gow:*"
+  - name: file-read
+    description: 文件读取操作
+    actions:
+      - "cat:*"
+      - "ls:*"
+      - "find:*"
+      - "grep:*"
+      - "head:*"
+      - "tail:*"
+      - "wc:*"
+  - name: file-write
+    description: 文件写入操作
+    actions:
+      - "mkdir -p:*"
+      - "cp:*"
+      - "mv:*"
+      - "touch:*"
+      - "rm:*"
+trust_tier: balanced

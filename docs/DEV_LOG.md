@@ -570,7 +570,7 @@
 | 分类 | 技术栈 |
 |------|--------|
 | 前端框架 | React, Vue.js, Next.js, Svelte |
-| 后端框架 | Node.js, NestJS |
+| 后端框架 | Node.js, NestJS, Python, Go, Java |
 | 构建工具 | Vite, Bun |
 | 样式方案 | Tailwind CSS |
 | 测试框架 | Vitest |
@@ -579,6 +579,103 @@
 | 版本控制 | Git |
 | 包管理器 | PNPM |
 | 容器化 | Docker |
+
+### 2026-04-02 (续): 添加后端语言技术栈
+
+**新增后端语言技术栈**:
+
+- [x] **Python** - 高级解释型通用编程语言
+  - permissions.yaml: pip/poetry 包管理、python 命令、pytest/black/ruff 等工具
+  - rules.md: PEP8 规范、类型注解、文档字符串、异常处理、pytest 测试、FastAPI/Django 框架
+
+- [x] **Go** - 静态类型编译型语言
+  - permissions.yaml: go mod 包管理、go build/test/run 命令
+  - rules.md: 代码规范、泛型、并发编程 (goroutine/channel)、错误处理、测试规范、Gin 框架
+
+- [x] **Java** - 面向对象企业级语言
+  - permissions.yaml: Maven/Gradle 包管理、java/javac 命令
+  - rules.md: 编码规范、Stream API、Optional、异常处理、JUnit5/Mockito 测试、Spring 注解
+
+**更新 ProjectDetector.ts** - 添加后端语言检测:
+- [x] Python: 检测 `requirements.txt` / `setup.py` / `pyproject.toml` / `Pipfile` / `poetry.lock`
+- [x] Go: 检测 `go.mod` 或 `go.sum`
+- [x] Java: 检测 `pom.xml` 或 `build.gradle` / `build.gradle.kts`
+
+**更新文档**:
+- [x] README.md - 添加 Python, Go, Java 到技术栈表格
+- [x] docs/DESIGN.md - 更新附录 B 技术栈列表
+
+**最新技术栈总览 (19 个)**:
+| 分类 | 技术栈 |
+|------|--------|
+| 前端框架 | React, Vue.js, Next.js, Svelte |
+| 后端语言 | Node.js, Python, Go, Java |
+| 后端框架 | NestJS |
+| 构建工具 | Vite, Bun |
+| 样式方案 | Tailwind CSS |
+| 测试框架 | Vitest |
+| 数据库工具 | Prisma |
+| 代码规范 | ESLint + Prettier |
+| 版本控制 | Git |
+| 包管理器 | PNPM |
+| 容器化 | Docker |
+
+### 2026-04-03: 后端语言底库完善
+
+**用户指导原则**: "我觉得你应该写的是比较通用的规范"
+
+**Python rules.md 内容**:
+- [x] 项目结构（标准布局、包结构）
+- [x] PEP 8 代码规范（缩进、行长度、空行、导入）
+- [x] 命名规范（snake_case、PascalCase、UPPER_CASE）
+- [x] 类型注解（基础类型、高级类型、泛型、Protocol）
+- [x] 文档字符串（Google/NumPy 风格）
+- [x] 错误处理（自定义异常、try-except、上下文管理器）
+- [x] 依赖管理（requirements.txt、pyproject.toml）
+- [x] 测试规范（pytest、参数化测试、mock）
+- [x] 常用框架（FastAPI、Django）
+- [x] 最佳实践（虚拟环境、代码格式化、日志、配置管理、异步编程）
+
+**Go rules.md 内容**:
+- [x] 项目结构（标准布局、cmd、internal、pkg）
+- [x] 命名规范（包名、变量、常量、函数）
+- [x] 代码格式（gofmt、goimports）
+- [x] 类型系统（基础类型、结构体、接口、泛型）
+- [x] 错误处理（错误包装、自定义错误、panic/recover）
+- [x] 并发编程（goroutine、channel、WaitGroup、Mutex、Context）
+- [x] 依赖管理（go.mod、常用命令）
+- [x] 测试规范（单元测试、表驱动测试、mock、benchmark）
+- [x] Web 框架（Gin）
+- [x] 最佳实践（错误处理、资源管理、性能优化、代码审查清单）
+
+**Java rules.md 内容**:
+- [x] 项目结构（Maven/Gradle 布局）
+- [x] 代码规范（命名、代码格式）
+- [x] 核心语法（类/接口、泛型、Stream API、Optional）
+- [x] 异常处理（自定义异常、检查型/非检查型、try-with-resources）
+- [x] 集合框架（List、Set、Map、并发集合）
+- [x] 注解（内置、元注解、Spring 常用）
+- [x] 测试规范（JUnit5、Mockito）
+- [x] 构建配置（Maven pom.xml、Gradle build.gradle）
+- [x] 最佳实践（代码规范、并发、日志、设计模式、性能优化）
+
+**Permissions 配置**:
+- [x] Python: 4 个能力类别（包管理、Python 执行、文件读取、文件写入）
+- [x] Go: 4 个能力类别（包管理、Go 执行、文件读取、文件写入）
+- [x] Java: 4 个能力类别（包管理、Java 执行、文件读取、文件写入）
+
+**测试结果**:
+```
+ Test Files  9 passed (9)
+      Tests  48 passed (48)
+   Duration  830ms
+```
+
+**编译结果**:
+```
+> init-claude@0.1.0 build
+> tsc
+```
 
 
 ## 关键决策记录
@@ -639,6 +736,7 @@ function findSpecRoot(): string {
 
 ## 下一步计划
 
-1. 手动运行 init 命令端到端测试
-2. 完善 README.md
-3. 准备 npm 发布
+1. ~~手动运行 init 命令端到端测试~~ ✅ 已完成
+2. ~~完善 README.md~~ ✅ 已完成
+3. ~~添加后端语言技术栈（Python、Go、Java）~~ ✅ 已完成
+4. 准备 npm 发布
